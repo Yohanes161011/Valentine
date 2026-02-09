@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Valentine Invite ✨</title>
+  <meta name="description" content="A little Valentine page." />
+  <style>
+    :root{
+      --bg1:#0b0b14;
+      --bg2:#120a1a;
+      --card:#151525cc;
+      --stroke:rgba(255,255,255,.12);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.70);
+      --accent:#ff4d7d;
+      --accent2:#ffd1dd;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 20% 20%, rgba(255,77,125,.18), transparent 55%),
+        radial-gradient(900px 650px at 90% 30%, rgba(255,209,221,.12), transparent 55%),
+        radial-gradient(800px 600px at 60% 90%, rgba(160,120,255,.14), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px 18px 90px;
+      position:relative;
+    }
+    .card{
+      width:min(820px, 100%);
+      background:var(--card);
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow:hidden;
+      position:relative;
+    }
+    .topbar{
+      padding:18px 22px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom:1px solid var(--stroke);
+      background:linear-gradient(90deg, rgba(255,77,125,.10), rgba(255,209,221,.06));
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      font-weight:650;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--accent);
+      box-shadow:0 0 0 6px rgba(255,77,125,.18);
+    }
+    .mini{
+      font-size:12px;
+      color:var(--muted);
+    }
+    .content{
+      padding:28px 22px 24px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+    }
+    @media (max-width: 860px){
+      .content{grid-template-columns:1fr; padding:22px 16px}
+    }
+    .hero{
+      padding:18px;
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+      position:relative;
+      overflow:hidden;
+    }
+    .glow{
+      position:absolute; inset:-40px;
+      background:
+        radial-gradient(240px 220px at 20% 30%, rgba(255,77,125,.22), transparent 60%),
+        radial-gradient(280px 240px at 80% 40%, rgba(255,209,221,.18), transparent 62%),
+        radial-gradient(260px 220px at 60% 90%, rgba(160,120,255,.14), transparent 60%);
+      filter: blur(2px);
+      pointer-events:none;
+    }
+    h1{
+      margin:0 0 8px;
+      font-size: clamp(26px, 3.2vw, 40px);
+      line-height:1.12;
+      letter-spacing:-.4px;
+      position:relative;
+    }
+    .sub{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.55;
+      position:relative;
+    }
+    .quote{
+      margin:16px 0 0;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+      position:relative;
+    }
+    .quote p{margin:0; color:rgba(255,255,255,.86); line-height:1.6}
+    .quote .sig{margin-top:10px; color:rgba(255,255,255,.65); font-size:13px}
+
+    .side{
+      padding:18px;
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .row{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:12px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:16px;
+      background:rgba(0,0,0,.12);
+    }
+    .ico{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;
+      background:rgba(255,77,125,.14);
+      border:1px solid rgba(255,77,125,.25);
+      flex:0 0 auto;
+      box-shadow:0 10px 25px rgba(255,77,125,.10);
+    }
+    .row b{display:block}
+    .row span{display:block; color:var(--muted); font-size:13px; margin-top:2px}
+    .btns{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+    button, a.btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      font-weight:650;
+      letter-spacing:.2px;
+      transition:.18s transform, .18s background, .18s border;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    button:hover, a.btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.22); background:rgba(255,255,255,.08)}
+    .primary{
+      background:linear-gradient(90deg, rgba(255,77,125,.95), rgba(255,146,175,.92));
+      border-color: rgba(255,77,125,.55);
+      color:#120814;
+      box-shadow:0 14px 34px rgba(255,77,125,.20);
+    }
+    .primary:hover{background:linear-gradient(90deg, rgba(255,77,125,1), rgba(255,146,175,1))}
+    .ghost{
+      background:transparent;
+    }
+
+    .footer{
+      padding:16px 22px 18px;
+      border-top:1px solid var(--stroke);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .pill{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.14);
+      color:rgba(255,255,255,.78);
+    }
+    .pill input{transform: translateY(1px)}
+    .tiny-link{
+      color:rgba(255,209,221,.92);
+      text-decoration:none;
+      border-bottom:1px dashed rgba(255,209,221,.45);
+    }
+    .tiny-link:hover{border-bottom-color:rgba(255,209,221,.9)}
+
+    /* Hearts */
+    .hearts{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      border-radius:var(--radius);
+    }
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      transform: rotate(45deg);
+      opacity:.0;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.25));
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;
+      border-radius:50%;
+      background:rgba(255,77,125,.75);
+    }
+    .heart::before{left:-7px; top:0}
+    .heart::after{left:0; top:-7px}
+    .heart{background:rgba(255,77,125,.75)}
+    @keyframes floatUp{
+      0%{ transform: translateY(18px) rotate(45deg) scale(.9); opacity:0}
+      10%{opacity:.9}
+      100%{ transform: translateY(-680px) rotate(45deg) scale(1.25); opacity:0}
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      place-items:center;
+      background:rgba(0,0,0,.55);
+      z-index:50;
+      padding:18px;
+    }
+    .modal.show{display:grid}
+    .modalCard{
+      width:min(560px, 100%);
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(14,10,22,.92);
+      box-shadow:0 22px 70px rgba(0,0,0,.6);
+      backdrop-filter: blur(14px);
+      padding:18px;
+    }
+    .modalCard h2{margin:0 0 8px; font-size:22px}
+    .modalCard p{margin:0 0 14px; color:var(--muted); line-height:1.6}
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 520px){ .grid{grid-template-columns:1fr} }
+    label{display:block; font-size:12px; color:rgba(255,255,255,.72); margin:8px 2px 6px}
+    input[type="text"], textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      outline:none;
+    }
+    textarea{min-height:92px; resize:vertical}
+    .modalActions{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+
+    /* Floating customize button */
+    .fab{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:40;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.28);
+      color:rgba(255,255,255,.9);
+      cursor:pointer;
+      box-shadow:0 20px 55px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+    }
+    .fab:hover{background:rgba(0,0,0,.36)}
+    .spark{width:10px;height:10px;border-radius:50%; background:var(--accent); box-shadow:0 0 0 6px rgba(255,77,125,.18)}
+    .kbd{
+      margin-left:4px;
+      font-size:11px;
+      color:rgba(255,255,255,.65);
+      border:1px solid rgba(255,255,255,.16);
+      padding:3px 7px;
+      border-radius:8px;
+      background:rgba(255,255,255,.06);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="hearts" id="hearts"></div>
+
+      <div class="topbar">
+        <div class="badge">
+          <span class="dot"></span>
+          <span id="topTitle">A little Valentine invite 💌</span>
+        </div>
+        <div class="mini" id="today"></div>
+      </div>
+
+      <div class="content">
+        <div class="hero">
+          <div class="glow"></div>
+          <h1 id="headline">Cheery Aldora Suvaco, Do you want to dinner with me? 🍽️✨</h1>
+          <p class="sub" id="subline">
+  I’d love to take you out for a simple but meaningful dinner.<br>
+  Nothing fancy — just you and me.<br><br>
+  — Mr Shepherd
+</p>
+
+
+          <div class="quote">
+            <p id="message">
+              ““If you say yes — amazing. If you say no — I will respectfully ask again tomorrow. So technically… you have to say yes..”
+            </p>
+            <div class="sig"><span id="signature"></span></div>
+          </div>
+
+          <div class="btns" style="margin-top:16px;">
+            <button class="primary" id="btnYes">Yes, I want 💖</button>
+            <button class="ghost" id="btnMaybe">Yes, I Could </button>
+            <a class="btn" id="btnAddCal" href="#" target="_blank" rel="noopener">📅 Add to Calendar</a>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="row">
+            <div class="ico">📍</div>
+            <div>
+              <b id="placeLine">Place: Choose Together </b>
+              <span id="placeHint"></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ico">⏰</div>
+            <div>
+              <b id="timeLine">Time: 28Feb / 1 March</b>
+              <span id="timeHint"></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="ico">💬</div>
+            <div>
+              <b id="ctaLine">Click “Yes” If you want   </b>
+              <span id="ctaHint"></span>
+            </div>
+          </div>
+
+          <div class="row" style="gap:10px;">
+            <div class="ico">🎵</div>
+            <div style="flex:1">
+              <b>Music (opsional)</b>
+              <span></span>
+            </div>
+            <label class="pill" style="margin:0;">
+              <input type="checkbox" id="musicToggle" />
+              <span>On</span>
+            </label>
+          </div>
+
+          <div class="btns">
+        
+          </div>
+
+          <div class="mini">
+            : 
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>Made with ♡ — <span id="footerName">for Cheery</span></div>
+        <div class="mini">
+          Shortcut: tekan <span class="kbd">C</span> untuk Customize
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div class="modal" id="modal">
+    <div class="modalCard">
+      <h2>Customize kata-katanya ✨</h2>
+      <p>Kamu bisa ubah semua teks di halaman ini. Setelah disimpan, otomatis tersimpan di browser kamu.</p>
+
+      <div class="grid">
+        <div>
+          <label>Nama pacar</label>
+          <input type="text" id="inpHerName" placeholder="Contoh: Cheery Aldora Suvaco" />
+        </div>
+        <div>
+          <label>Nama kamu (signature)</label>
+          <input type="text" id="inpYourName" placeholder="Contoh: Yohanes" />
+        </div>
+      </div>
+
+      <label>Headline</label>
+      <input type="text" id="inpHeadline" />
+
+      <label>Subline</label>
+      <textarea id="inpSubline"></textarea>
+
+      <label>Pesan utama</label>
+      <textarea id="inpMessage"></textarea>
+
+      <div class="grid">
+        <div>
+          <label>Place</label>
+          <input type="text" id="inpPlace" placeholder="Contoh: GI / CP / tempat favorit kamu" />
+        </div>
+        <div>
+          <label>Waktu</label>
+          <input type="text" id="inpTime" placeholder="Contoh: Jumat 19.30" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Chat link (WhatsApp/IG/Line)</label>
+          <input type="text" id="inpChatLink" placeholder="Contoh: https://wa.me/62xxxxxxxxxx?text=..." />
+        </div>
+        <div>
+          <label>Text untuk kalender</label>
+          <input type="text" id="inpCalTitle" placeholder="Contoh: Dinner Valentine 💖" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Tanggal (YYYY-MM-DD)</label>
+          <input type="text" id="inpDate" placeholder="Contoh: 2026-02-14" />
+        </div>
+        <div>
+          <label>Jam mulai (HH:MM)</label>
+          <input type="text" id="inpStart" placeholder="Contoh: 19:30" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>Durasi (menit)</label>
+          <input type="text" id="inpDur" placeholder="Contoh: 120" />
+        </div>
+        <div>
+          <label>Lokasi (untuk kalender)</label>
+          <input type="text" id="inpCalLoc" placeholder="Contoh: Grand Indonesia" />
+        </div>
+      </div>
+
+      <div class="modalActions">
+        <button class="primary" id="btnSave">Save ✅</button>
+        <button class="ghost" id="btnReset">Reset</button>
+        <button class="ghost" id="btnClose">Close</button>
+      </div>
+
+      <div class="mini" style="margin-top:10px;">
+        Kalau mau paling simpel: isi “Nama pacar”, “Nama kamu”, “Lokasi”, “Waktu”, lalu Save.
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft music (optional) -->
+  <audio id="bgm" preload="auto" loop>
+    <!-- Royalty-free-ish simple tone; replace with your own mp3 if you want -->
+    <source src="data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAAwAAAAAAACAAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg" type="audio/mp3">
+  </audio>
+
+  <script>
+    // ====== Defaults (edit here if you want) ======
+    const defaults = {
+      herName: "Cheery Aldora Suvaco",
+      yourName: "aku",
+      headline: "Cheery Aldora Suvaco, mau makan bareng aku? 🍽️✨",
+      subline: "Aku pengin ngajak kamu dinner yang santai tapi spesial. Nggak perlu mewah—yang penting kamu.",
+      message: "““If you say yes — amazing. Mr Shepherd 
+      Mr Shepherd
+If you say no — I will respectfully ask again tomorrow.
+
+So technically… you have to say yes..”",
+      place: "pilih bareng / surprise",
+      time: "28Feb / 1 March",
+      chatLink: "", // isi nanti: https://wa.me/62xxxxxxxxxx?text=...
+      calTitle: "Dinner Valentine 💖",
+      date: "2026-02-14",
+      start: "19:30",
+      dur: "120",
+      calLoc: "Restoran favorit kita"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const storageKey = "valentine_invite_config_v1";
+
+    function loadConfig(){
+      try{
+        const raw = localStorage.getItem(storageKey);
+        if(!raw) return {...defaults};
+        const parsed = JSON.parse(raw);
+        return {...defaults, ...parsed};
+      }catch(e){
+        return {...defaults};
+      }
+    }
+    function saveConfig(cfg){
+      localStorage.setItem(storageKey, JSON.stringify(cfg));
+    }
+
+    function applyConfig(cfg){
+      $("headline").textContent = cfg.headline || defaults.headline;
+      $("subline").textContent  = cfg.subline || defaults.subline;
+      $("message").textContent  = cfg.message || defaults.message;
+      $("signature").textContent = `— ${cfg.yourName ? cfg.yourName : defaults.yourName}, Yohanes`;
+      $("topTitle").textContent = "A little Valentine invite 💌";
+      $("footerName").textContent = `for ${cfg.herName || defaults.herName}`;
+
+      $("placeLine").textContent = `Place: ${cfg.place || defaults.place}`;
+      $("timeLine").textContent  = `Time: ${cfg.time || defaults.time}`;
+
+      // Calendar link
+      $("btnAddCal").href = makeGoogleCalUrl(cfg);
+
+      // If chat link empty, we create a gentle default "mailto" fallback
+      const chat = cfg.chatLink?.trim();
+      $("btnYes").dataset.chat = chat || "";
+      $("btnMaybe").dataset.chat = chat || "";
+    }
+
+    function makeGoogleCalUrl(cfg){
+      // Build a Google Calendar "TEMPLATE" URL
+      // Dates: YYYYMMDDTHHMM00 / Z not used (floating time); still OK for personal use
+      const date = (cfg.date || defaults.date).replaceAll("-","");
+      const [hh,mm] = (cfg.start || defaults.start).split(":");
+      const start = `${date}T${(hh||"19").padStart(2,"0")}${(mm||"30").padStart(2,"0")}00`;
+      const durMin = parseInt(cfg.dur || defaults.dur, 10) || 120;
+      const endDateObj = new Date(`${cfg.date || defaults.date}T${cfg.start || defaults.start}:00`);
+      endDateObj.setMinutes(endDateObj.getMinutes() + durMin);
+
+      const endY = endDateObj.getFullYear().toString().padStart(4,"0");
+      const endM = (endDateObj.getMonth()+1).toString().padStart(2,"0");
+      const endD = endDateObj.getDate().toString().padStart(2,"0");
+      const endH = endDateObj.getHours().toString().padStart(2,"0");
+      const endMin = endDateObj.getMinutes().toString().padStart(2,"0");
+      const end = `${endY}${endM}${endD}T${endH}${endMin}00`;
+
+      const text = encodeURIComponent(cfg.calTitle || defaults.calTitle);
+      const details = encodeURIComponent(`Dinner date 💖\\n\\nInvite: ${location.href}`);
+      const locationTxt = encodeURIComponent(cfg.calLoc || defaults.calLoc);
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${start}/${end}&details=${details}&location=${locationTxt}`;
+    }
+
+    // ====== Hearts animation ======
+    const hearts = $("hearts");
+    function spawnHeart(){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = Math.random() * 100;
+      const size = 10 + Math.random() * 16;
+      const dur  = 5 + Math.random() * 4;
+      const delay= Math.random() * 1.2;
+
+      h.style.left = left + "%";
+      h.style.bottom = "-30px";
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+      h.style.animationDuration = dur + "s";
+      h.style.animationDelay = delay + "s";
+      h.style.opacity = 0;
+
+      // Slight color variance
+      const alpha = 0.55 + Math.random()*0.35;
+      h.style.background = `rgba(255,77,125,${alpha})`;
+      h.style.setProperty("--a", alpha);
+
+      hearts.appendChild(h);
+      setTimeout(()=> h.remove(), (dur+delay)*1000 + 200);
+    }
+    setInterval(spawnHeart, 240);
+
+    // ====== Modal logic ======
+    const modal = $("modal");
+    function openModal(){
+      modal.classList.add("show");
+      // Fill inputs from current config
+      const cfg = loadConfig();
+      $("inpHerName").value = cfg.herName;
+      $("inpYourName").value = cfg.yourName === "aku" ? "" : cfg.yourName;
+      $("inpHeadline").value = cfg.headline;
+      $("inpSubline").value = cfg.subline;
+      $("inpMessage").value = cfg.message;
+      $("inpPlace").value = cfg.place;
+      $("inpTime").value = cfg.time;
+      $("inpChatLink").value = cfg.chatLink;
+      $("inpCalTitle").value = cfg.calTitle;
+      $("inpDate").value = cfg.date;
+      $("inpStart").value = cfg.start;
+      $("inpDur").value = cfg.dur;
+      $("inpCalLoc").value = cfg.calLoc;
+    }
+    function closeModal(){ modal.classList.remove("show"); }
+
+    $("btnCustomize").addEventListener("click", openModal);
+    $("btnClose").addEventListener("click", closeModal);
+
+    $("btnSave").addEventListener("click", () => {
+      const cfg = loadConfig();
+      cfg.herName = $("inpHerName").value.trim() || defaults.herName;
+
+      const yourName = $("inpYourName").value.trim();
+      cfg.yourName = yourName || "aku";
+
+      // Auto update headline with her name if user didn't explicitly customize too far
+      cfg.headline = ($("inpHeadline").value.trim() || defaults.headline).replaceAll(defaults.herName, cfg.herName);
+
+      cfg.subline = $("inpSubline").value.trim() || defaults.subline;
+      cfg.message = $("inpMessage").value.trim() || defaults.message;
+      cfg.place = $("inpPlace").value.trim() || defaults.place;
+      cfg.time  = $("inpTime").value.trim() || defaults.time;
+      cfg.chatLink = $("inpChatLink").value.trim();
+      cfg.calTitle = $("inpCalTitle").value.trim() || defaults.calTitle;
+      cfg.date = $("inpDate").value.trim() || defaults.date;
+      cfg.start= $("inpStart").value.trim() || defaults.start;
+      cfg.dur  = $("inpDur").value.trim() || defaults.dur;
+      cfg.calLoc = $("inpCalLoc").value.trim() || defaults.calLoc;
+
+      saveConfig(cfg);
+      applyConfig(cfg);
+      closeModal();
+    });
+
+    $("btnReset").addEventListener("click", () => {
+      localStorage.removeItem(storageKey);
+      applyConfig(loadConfig());
+      closeModal();
+    });
+
+    // ====== Buttons behavior ======
+    function showSweetPopup(title, body, chatLink){
+      const m = document.createElement("div");
+      m.className = "modal show";
+      m.innerHTML = `
+        <div class="modalCard">
+          <h2>${title}</h2>
+          <p>${body}</p>
+          <div class="modalActions">
+            ${chatLink ? `<a class="btn primary" href="${chatLink}" target="_blank" rel="noopener">💬 Chat sekarang</a>` : ``}
+            <button class="ghost" id="closeTmp">Close</button>
+          </div>
+          ${!chatLink ? `<div class="mini" style="margin-top:10px;">(Kamu belum isi Chat link.  untuk isi WhatsApp link.)</div>` : ``}
+        </div>
+      `;
+      document.body.appendChild(m);
+      m.querySelector("#closeTmp").addEventListener("click", ()=> m.remove());
+      m.addEventListener("click", (e)=>{ if(e.target === m) m.remove(); });
+    }
+
+   window.addEventListener("DOMContentLoaded", function () {
+
+  const yesBtn = document.getElementById("btnYes");
+  const maybeBtn = document.getElementById("btnMaybe");
+
+  if (yesBtn) {
+    yesBtn.addEventListener("click", function () {
+      const cfg = loadConfig();
+      const title = "Yay! 💖";
+      const body = `I am so happy right now 😭✨
+
+Alright, I will handle everything. ${cfg.herName}, get ready — we are about to make that night unforgettable.`;
+
+      showSweetPopup(title, body.replace(/\n/g, "<br>"), cfg.chatLink);
+    });
+  }
+
+  if (maybeBtn) {
+    maybeBtn.addEventListener("click", function () {
+      const cfg = loadConfig();
+      const title = "Hehe… 😏";
+      const body = `I will take that as a soft yes.
+
+But I am still planning that dinner 😉`;
+
+      showSweetPopup(title, body.replace(/\n/g, "<br>"), cfg.chatLink);
+    });
+  }
+
+});
+
+
+    // Copy link
+    $("btnCopyLink").addEventListener("click", async () => {
+      try{
+        await navigator.clipboard.writeText(location.href);
+        showSweetPopup("Link copied 🔗", "Link halaman ini sudah tercopy. Kalau kamu sudah publish, tinggal paste dan kirim ke dia ya 💌", "");
+      }catch(e){
+        showSweetPopup("Gagal copy 😅", "Browser kamu memblok clipboard. Coba copy manual dari address bar (Ctrl+L lalu Ctrl+C).", "");
+      }
+    });
+
+    // Music
+    const bgm = $("bgm");
+    $("musicToggle").addEventListener("change", async (e) => {
+      if(e.target.checked){
+        try{ await bgm.play(); }catch(err){
+          // Autoplay might be blocked
+          e.target.checked = false;
+          showSweetPopup("Music keblokir browser 🎵", "Klik dulu di halaman (atau tekan tombol) lalu coba nyalakan lagi ya.", "");
+        }
+      }else{
+        bgm.pause();
+      }
+    });
+
+    // Keyboard shortcut
+    document.addEventListener("keydown", (e)=>{
+      if(e.key.toLowerCase()==="c") openModal();
+      if(e.key==="Escape") closeModal();
+    });
+
+    // Date in top right
+    const d = new Date();
+    $("today").textContent = d.toLocaleDateString("id-ID", { weekday:"long", year:"numeric", month:"long", day:"numeric" });
+
+    // Init
+
+// Simple popup for buttons
+
+
+
+<script>
+
+
+  window.addEventListener("DOMContentLoaded", function () {
+    const yesBtn = document.getElementById("btnYes");
+    const maybeBtn = document.getElementById("btnMaybe");
+
+    if (yesBtn) {
+      yesBtn.addEventListener("click", function () {
+        alert("Yay! 💖\n\nI am so happy right now 😭✨\n\nAlright. I will handle everything.");
+      });
+    }
+
+    if (maybeBtn) {
+      maybeBtn.addEventListener("click", function () {
+        alert("Hmm... 😏\n\nI will take that as a soft yes.");
+      });
+    }
+  });
+</script>
+</body>
+</html>
+
+
